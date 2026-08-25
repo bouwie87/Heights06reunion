@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHHS Falcons Class of 2006 — Reunion Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --navy: #1A1A1A;
+    --navy-deep: #0D0D0D;
+    --gold: #C41E3A;
+    --gold-soft: #E8455F;
+    --paper: #F5F3F0;
+    --paper-dim: #E8E4DE;
+    --ink: #201F1D;
+    --rust: #C41E3A;
+    --venmo: #3D95CE;
+    --cashapp: #00C244;
+    --hairline: rgba(32,31,29,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 10%, rgba(230,200,120,0.10), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(168,71,31,0.10), transparent 45%),
+      var(--navy-deep);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+    font-family:'Source Serif 4', serif;
+    color:var(--ink);
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold-soft);
+    text-align:center;
+    margin-bottom:14px;
+  }
+
+  .wrap{ width:100%; max-width:560px; }
+
+  .ticket{
+    background:var(--paper);
+    border-radius:14px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,0,0,0.06);
+    overflow:hidden;
+    position:relative;
+  }
+
+  .stub-top{
+    background:
+      repeating-linear-gradient(135deg, var(--navy) 0 14px, var(--navy-deep) 14px 28px);
+    padding:26px 28px 22px;
+    color:var(--paper);
+    position:relative;
+  }
+  .stub-top::after{
+    content:"";
+    position:absolute; inset:0;
+    background:rgba(14,24,48,0.72);
+  }
+  .stub-top-inner{ position:relative; z-index:1; }
+
+  .airline-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .airline{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:0.02em;
+    color:var(--paper);
+    display:flex; align-items:center; gap:9px;
+  }
+  .airline svg{ width:24px; height:24px; flex:none; }
+  .flight-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    color:var(--gold-soft);
+    border:1px solid rgba(230,200,120,0.4);
+    padding:4px 10px;
+    border-radius:100px;
+  }
+
+  .headline{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:700;
+    font-size:38px;
+    line-height:1.02;
+    letter-spacing:0.01em;
+    margin:0 0 6px;
+  }
+  .subhead{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    color:var(--gold-soft);
+    margin:0;
+  }
+
+  .route-row{
+    display:flex; align-items:center; gap:14px;
+    margin-top:22px;
+  }
+  .route-city{ font-family:'Big Shoulders Display', sans-serif; font-size:26px; font-weight:700; }
+  .route-sub{ font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.1em; color:rgba(243,236,217,0.65); margin-top:2px; }
+  .route-line{
+    flex:1; height:1px;
+    background: linear-gradient(90deg, rgba(230,200,120,0), var(--gold-soft), rgba(230,200,120,0));
+    position:relative;
+  }
+  .route-line::after{
+    content:"✈"; position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-60%);
+    font-size:14px; color:var(--gold-soft);
+  }
+
+  .perf{
+    height:0; border-top:2px dashed rgba(43,43,40,0.3);
+    position:relative;
+  }
+  .perf::before, .perf::after{
+    content:""; position:absolute; top:-11px;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--navy-deep);
+  }
+  .perf::before{ left:-11px; }
+  .perf::after{ right:-11px; }
+
+  .stub-bottom{ padding:24px 28px 28px; }
+
+  .schedule{ margin-bottom:20px; }
+  .sched-day{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
+    color:#fff; background:var(--navy);
+    padding:5px 10px; border-radius:4px;
+    display:inline-block;
+    margin:14px 0 8px;
+  }
+  .sched-day:first-child{ margin-top:0; }
+  .sched-row{
+    display:flex; gap:12px; align-items:baseline;
+    padding:5px 2px;
+    border-bottom:1px dotted var(--hairline);
+    font-size:13.5px;
+  }
+  .sched-row:last-of-type{ border-bottom:none; }
+  .sched-time{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600; font-size:11.5px;
+    color:var(--rust);
+    flex:none; width:100px;
+  }
+  .sched-what{ font-family:'Source Serif 4', serif; }
+  .sched-what em{ font-style:italic; opacity:0.65; font-size:0.94em; }
+
+  .fare-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0; margin-bottom:20px;
+    border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);
+  }
+  .fare-label{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); opacity:0.7; }
+  .fare-includes{ font-family:'Source Serif 4', serif; font-style:italic; font-size:12px; opacity:0.6; margin-top:3px; max-width:280px; }
+  .fare-amount{ font-family:'Big Shoulders Display', sans-serif; font-weight:800; font-size:34px; color:var(--rust); flex:none; }
+
+  .pay-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink); opacity:0.6; margin-bottom:10px;
+  }
+
+  .pay-buttons{ display:flex; flex-direction:column; gap:10px; margin-bottom:24px; }
+  .pay-btn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:14px 18px; border-radius:9px;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600; font-size:14.5px; letter-spacing:0.02em;
+    text-decoration:none; color:#fff;
+    transition:filter 0.15s ease, transform 0.15s ease;
+    border:none;
+  }
+  .pay-btn:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+  .pay-btn:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+  .pay-btn.venmo{ background:var(--venmo); }
+  .pay-btn.cashapp{ background:var(--cashapp); }
+  .pay-btn svg{ width:18px; height:18px; flex:none; }
+
+  .qr-row{
+    display:flex; align-items:center; gap:16px;
+    background:var(--paper-dim);
+    border-radius:10px;
+    padding:14px 16px;
+  }
+  #qrcode{ flex:none; line-height:0; border-radius:6px; overflow:hidden; }
+  #qrcode img{ display:block; border-radius:6px; }
+  .qr-copy{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; line-height:1.55; color:var(--ink); opacity:0.75; }
+  .qr-copy strong{ display:block; font-size:12.5px; opacity:1; margin-bottom:2px; letter-spacing:0.02em; }
+
+  .tshirt-row{
+    text-align:center;
+    margin-top:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink);
+    opacity:0.75;
+  }
+  .tshirt-row a{ color:var(--rust); font-weight:600; text-decoration:none; border-bottom:1px solid var(--rust); }
+  .tshirt-row a:hover{ opacity:0.8; }
+
+  .footer-note{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    color:rgba(243,236,217,0.5);
+    margin-top:18px;
+    line-height:1.6;
+  }
+  .footer-note b{ color:var(--gold-soft); }
+
+  @media (max-width:420px){
+    .headline{ font-size:30px; }
+    .fields{ grid-template-columns:1fr 1fr; gap:14px; }
+    .fare-amount{ font-size:28px; }
+    .qr-row{ flex-direction:column; text-align:center; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .pay-btn{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="eyebrow">Reunion Boarding Pass · 2006 → 2026</div>
+
+  <div class="ticket">
+    <div class="stub-top">
+      <div class="stub-top-inner">
+        <div class="airline-row">
+          <div class="airline">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L14.5 9H21L15.5 13L17.5 21L12 16.5L6.5 21L8.5 13L3 9H9.5L12 2Z" fill="#E8455F"/>
+            </svg>
+            HOLLYWOOD HEIGHTS
+          </div>
+          <div class="flight-code">WHHS·06</div>
+        </div>
+        <h1 class="headline">Heights High School<br>Class of 2006</h1>
+        <p class="subhead">REUNION WEEKEND · OCTOBER 9–10, 2026</p>
+
+        <div class="route-row">
+          <div>
+            <div class="route-city">2006</div>
+            <div class="route-sub">DEPARTED · HEIGHTS HS</div>
+          </div>
+          <div class="route-line"></div>
+          <div style="text-align:right;">
+            <div class="route-city">2026</div>
+            <div class="route-sub">ARRIVING · 20 YEARS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="perf"></div>
+
+    <div class="stub-bottom">
+      <div class="schedule">
+        <div class="sched-day">Friday, October 9</div>
+        <div class="sched-row">
+          <span class="sched-time">3:00–5:00 PM</span>
+          <span class="sched-what">Happy Hour <em>· Social Tap, WSU Campus</em></span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-time">6:00–9:15 PM</span>
+          <span class="sched-what">Tailgate <em>· east side of the stadium</em></span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-time">7:00–9:15 PM</span>
+          <span class="sched-what">Homecoming Game <em>· Heights vs. East</em></span>
+        </div>
+
+        <div class="sched-day">Saturday, October 10</div>
+        <div class="sched-row">
+          <span class="sched-time">10:00 AM</span>
+          <span class="sched-what">Heights HS Tour</span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-time">12:30–3:00 PM</span>
+          <span class="sched-what">Family &amp; Friends <em>· Chicken N Pickle</em></span>
+        </div>
+        <div class="sched-row">
+          <span class="sched-time">7:30 PM</span>
+          <span class="sched-what">Adults-Only Social <em>· 2518 E. Douglas Ave — drinks included</em></span>
+        </div>
+      </div>
+
+      <div class="fare-row">
+        <div>
+          <span class="fare-label">Registration Fare</span>
+          <div class="fare-includes">Includes tailgate food, Chicken N Pickle food &amp; drink, and drinks at Saturday's social</div>
+        </div>
+        <span class="fare-amount">$65</span>
+      </div>
+
+      <div class="pay-label">Pay your fare</div>
+      <div class="pay-buttons">
+        <a class="pay-btn venmo" id="venmoBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="5" fill="#3D95CE"/><path d="M17.4 6.1c.5.8.7 1.6.7 2.6 0 3.3-2.8 7.6-5.1 10.6H8.3L6 7.4l3.9-.4 1.2 9.6c1.1-1.8 2.5-4.7 2.5-6.6 0-1.1-.2-1.8-.5-2.4l4.3-1.5z" fill="#fff"/></svg>
+          Pay with Venmo
+        </a>
+        <a class="pay-btn cashapp" id="cashBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="5" fill="#00C244"/><path d="M15.6 8.2a3.6 3.6 0 0 0-2.6-1H12l.3-1.4-1.4-.3-.4 1.7c-.4 0-.8.1-1.2.2l-1.6.4.4 1.5.9-.2c.6-.2 1.1 0 1.2.5.1.4-.1.7-.9.9l-.5.1c-1.5.4-2.3 1.2-2 2.5.3 1.1 1.3 1.6 2.7 1.4l-.3 1.5 1.4.3.4-1.7c.4 0 .9-.1 1.3-.2l1.7-.4-.4-1.5-1 .3c-.6.2-1.2 0-1.3-.5-.1-.4.1-.7 1-.9l.4-.1c1.5-.4 2.3-1.3 2-2.6-.1-.4-.3-.7-.6-1z" fill="#fff"/></svg>
+          Pay with Cash App
+        </a>
+      </div>
+
+      <div class="qr-row">
+        <div id="qrcode"></div>
+        <div class="qr-copy">
+          <strong>Scan to open this ticket</strong>
+          Share this page at reunion events, in the group chat, or on printed invites — this code opens the registration page itself.
+        </div>
+      </div>
+
+      <div class="tshirt-row">
+        <span>Want a reunion tee? <a href="https://www.createmytee.com/Join/397086" target="_blank" rel="noopener">Order here — $14 each</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">Questions about registration? Reach out to <b>Matt Bouwie</b>. · <b>#classof06stillLit</b></div>
+</div>
+
+<script>
+  // Payment links (pre-filled amount + note where supported)
+  var amount = "65.00";
+  var note = "WHHS Falcons Reunion 2006";
+  document.getElementById('venmoBtn').href =
+    "https://venmo.com/Matt-Bouwie?txn=pay&amount=" + amount + "&note=" + encodeURIComponent(note);
+  document.getElementById('cashBtn').href =
+    "https://cash.app/$MattBouwie/" + amount;
+
+  // QR code pointing at this page's own live URL
+  new QRCode(document.getElementById("qrcode"), {
+    text: window.location.href,
+    width: 92,
+    height: 92,
+    colorDark: "#16233F",
+    colorLight: "#F3ECD9",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+</script>
+
+</body>
+</html>
